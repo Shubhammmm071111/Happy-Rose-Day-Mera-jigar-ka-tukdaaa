@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#b89b5e;
+  overflow:hidden;
+  font-family:'Dancing Script', cursive;
+}
+
+/* BOOK */
+.book{
+  width:340px;
+  height:480px;
+  perspective:2000px;
+  position:relative;
+}
+
+/* PAGE */
+.page{
+  width:100%;
+  height:100%;
+  background:#f8f1dc;
+  position:absolute;
+  border-radius:10px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.4);
+  transform-origin:left;
+  transition:transform 1.4s ease;
+  backface-visibility:hidden;
+  cursor:pointer;
+}
+
+/* CONTENT */
+.content{
+  padding:35px;
+  color:#5a2a27;
+  text-align:center;
+  font-size:1.15rem;
+  line-height:1.8;
+}
+
+/* FRONT */
+.page1 h1{font-size:2rem;}
+.page1 p{margin-top:20px;font-size:1.1rem;}
+
+/* PAGE STATES */
+.page2,.page3{
+  transform:rotateY(-180deg);
+}
+
+/* FLIPS */
+.book.flip1 .page1{transform:rotateY(-180deg);}
+.book.flip1 .page2{transform:rotateY(0deg);}
+
+.book.flip2 .page2{transform:rotateY(-180deg);}
+.book.flip2 .page3{transform:rotateY(0deg);}
+
+/* ROSES & HEARTS */
+.fall{
+  position:fixed;
+  top:-20px;
+  font-size:22px;
+  animation:fall linear infinite;
+  opacity:.9;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* MUSIC BTN */
+.music{
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:#fff;
+  color:#b03a48;
+  padding:8px 14px;
+  border-radius:20px;
+  font-size:14px;
+  cursor:pointer;
+  z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<div class="music" onclick="playMusic()">🎵 Play Music</div>
+
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="book" id="book">
+
+  <!-- PAGE 1 -->
+  <div class="page page1" onclick="flip1()">
+    <div class="content">
+      <h1>🌹 Happy Rose Day 🌹</h1>
+      <p>mera jigar ka tukda ❤️</p>
+      <br>
+      <p><i>(tap to open this diary 📖)</i></p>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page page2" onclick="flip2()">
+    <div class="content">
+      Tum aur ye roses 🌹  
+      meri zindagi ke un panne ho  
+      jinke bina kahani adhuri hai ❤️
+      <br><br>
+      Mujhse jo bhi galti hui…  
+      jitni baar tumhari aankhon me aansu aaye 😔  
+      uske liye dil se **SORRYYY**  
+      main maanta hoon galti meri thi.
+      <br><br>
+      Tumhari muskaan meri sabse badi kamzori hai  
+      aur tumhari narazgi meri sabse badi saza 💔
+      <br><br>
+      <i>(tap to continue ➜)</i>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page page3">
+    <div class="content">
+      Main perfect nahi hoon…  
+      par mera pyaar bilkul saccha hai 💖
+      <br><br>
+      Wada karta hoon  
+      har din tumhe thoda aur pyaar karunga,  
+      thoda aur samjhunga,  
+      aur kabhi akela mehsoos nahi hone dunga 💞
+      <br><br>
+      Happy Rose Day meri jaan 🌹  
+      <br>
+      <b>— Tumhara Pillu ❤️</b>
+      <br><br>
+      <span style="font-size:1.6rem;">I love you ❤️</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function playMusic(){
+  document.getElementById("bgm").play();
+}
+
+function flip1(){
+  document.getElementById("book").classList.add("flip1");
+  rain();
+}
+
+function flip2(){
+  document.getElementById("book").classList.add("flip2");
+  rain();
+}
+
+function rain(){
+  for(let i=0;i<35;i++){
+    let e=document.createElement("div");
+    e.className="fall";
+    e.innerHTML=Math.random()>0.5?"🌹":"❤️";
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),9000);
+  }
+}
+</script>
+
+</body>
+</html>
